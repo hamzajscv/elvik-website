@@ -89,6 +89,14 @@ const contactHref = pathFor(locale, 'contact');
 
       <div class="channel-cta" data-reveal>
         <a class="btn btn--ghost" href={contactHref}>{s.channels.cta}</a>
+        <a
+          class="btn btn--ghost"
+          href="https://www.paypal.com/ncp/payment/H63ZCS9B29DEA"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {s.channels.supportButton}
+        </a>
       </div>
     </div>
   </section>
@@ -160,7 +168,9 @@ const contactHref = pathFor(locale, 'contact');
 
   .channel-cta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 0.75rem;
     margin-block-start: clamp(1.75rem, 4vw, 2.5rem);
   }
 

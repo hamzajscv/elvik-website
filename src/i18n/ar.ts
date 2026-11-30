@@ -422,6 +422,7 @@ export const ar: Dictionary = {
         { label: 'الوثائق', value: 'قيد الإعداد', status: 'غير متصل بعد' },
       ],
       cta: 'افتح صفحة التواصل',
+      supportButton: 'دعم ELVIK',
     },
   },
 

@@ -417,6 +417,7 @@ export const en = {
         { label: 'Documentation', value: 'In preparation', status: 'Not connected yet' },
       ],
       cta: 'Open the contact page',
+      supportButton: 'Support ELVIK',
     },
   },
 
