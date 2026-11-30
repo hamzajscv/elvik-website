@@ -1,7 +1,7 @@
 {
   "name": "elvik-website",
   "version": "1.0.0",
-  "description": "Official corporate website for ELVIK — a technology company building Android applications and software.",
+  "description": "Official website for ELVIK — a technology brand developing Android applications and software.",
   "type": "module",
   "private": true,
   "license": "UNLICENSED",

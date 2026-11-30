@@ -1,6 +1,6 @@
 /**
  * ELVIK — official, verified contact details.
- * These addresses were supplied directly by the company owner.
+ * These addresses were supplied directly by the project owner.
  */
 export const officialEmails = ['bulestrb@gmail.com', 'hamzaa99920@gmail.com'] as const;
 

@@ -1,8 +1,9 @@
-# ELVIK — Official Corporate Website
+# ELVIK — Official Website
 
-A static, bilingual (English / Arabic) corporate website for ELVIK, built with
-Astro + TypeScript. Deep-black, gold-accented design; no paid services, no
-database, no tracking and no third-party runtime scripts.
+A static, bilingual (English / Arabic) website for ELVIK, a technology brand
+developing its own products, built with Astro + TypeScript. Deep-black,
+gold-accented design; no paid dependencies, no database, no tracking and no
+third-party runtime scripts.
 
 ## Contents
 
@@ -77,7 +78,13 @@ The owner-supplied addresses are centralised in `src/config/site.ts`:
 - `hamzaa99920@gmail.com`
 
 They appear as functional `mailto:` links on the Contact page, the Support
-page and in the footer, in both languages.
+page and in the footer, in both languages. Products are still in development,
+so there is no dedicated support desk yet; general enquiries go to email.
+
+The Support page includes an optional **Support ELVIK** button pointing to a
+PayPal payment link (`https://www.paypal.com/ncp/payment/H63ZCS9B29DEA`) that
+opens in a new tab. It is voluntary financial support for development — no
+subscriptions, payment APIs or stored payment details.
 
 The contact form is deliberately **not connected**. Its submit button is not a
 submit control while no backend exists, and a visible notice states this.

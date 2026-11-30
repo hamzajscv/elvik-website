@@ -9,7 +9,7 @@ export const en = {
     home: {
       title: 'ELVIK — Android Applications & Software',
       description:
-        'ELVIK is a technology company focused on building Android applications and software, with game development on the horizon. Discover our vision, product lines and long-term direction.',
+        'ELVIK is a technology brand developing Android applications and software, with game development on the horizon. Discover our vision, product lines and long-term direction.',
     },
     about: {
       title: 'About ELVIK — Vision, Mission & Core Values',
@@ -75,7 +75,7 @@ export const en = {
       titleLead: 'Technology built for',
       titleAccent: 'what comes next.',
       description:
-        'ELVIK is a technology company focused on building Android applications and software — engineered with precision today, ready to expand into game development tomorrow.',
+        'ELVIK is a technology brand developing Android applications and software — engineered with precision today, ready to expand into game development tomorrow.',
       primaryCta: 'Explore our products',
       secondaryCta: 'Discover ELVIK',
       traits: ['Innovative', 'Bold', 'Futuristic', 'Premium', 'Professional', 'Ambitious'],
@@ -83,7 +83,7 @@ export const en = {
     intro: {
       index: '01',
       label: 'Who we are',
-      title: 'A company engineered around a single idea: build technology that lasts.',
+      title: 'A technology project built around a single idea: build technology that lasts.',
       body1:
         'ELVIK develops Android applications and software with a clear standard — clean engineering, considered design and experiences that hold up over time.',
       body2:
@@ -182,7 +182,7 @@ export const en = {
       eyebrow: 'About ELVIK',
       title: 'Ambitious by design.',
       description:
-        'ELVIK is a technology company focused on Android applications and software, with a long-term plan to move into game development.',
+        'ELVIK is a technology brand focused on Android applications and software, with a long-term plan to move into game development.',
     },
     overview: {
       index: '01',
@@ -190,7 +190,7 @@ export const en = {
       title: 'What ELVIK stands for',
       paragraphs: [
         'ELVIK builds software with a defined identity: innovative, bold, futuristic and premium — while staying professional and grounded in what actually serves the user.',
-        'We are a company at the beginning of its product journey, and we treat that honestly. No inflated claims, no borrowed credibility — only work that speaks for itself once it ships.',
+        'We are at the beginning of our product journey, and we treat that honestly. No inflated claims, no borrowed credibility — only work that speaks for itself once it ships.',
       ],
       principles: [
         'We ship what we can stand behind.',
@@ -202,7 +202,7 @@ export const en = {
       index: '02',
       label: 'Vision',
       title: 'Technology that feels considered',
-      text: 'To be recognised for software that carries a signature — precise, elegant and quietly powerful — and to grow from Android applications and software into a broader technology studio that includes games.',
+      text: 'To be recognised for software that carries a signature — precise, elegant and quietly powerful — and to grow from Android applications and software into a broader technology portfolio that includes games.',
     },
     mission: {
       index: '03',
@@ -257,7 +257,7 @@ export const en = {
         },
         {
           title: 'Game development',
-          text: 'Enter interactive entertainment as a planned, deliberate expansion of the studio.',
+          text: 'Enter interactive entertainment as a planned, deliberate expansion of the project.',
         },
         {
           title: 'A lasting portfolio',
@@ -361,14 +361,14 @@ export const en = {
       eyebrow: 'Support',
       title: 'Answers before you need to ask.',
       description:
-        'Support documentation for ELVIK products, frequently asked questions and the official routes to reach us.',
+        'ELVIK is developing its first products. Find honest answers about our current status and the official ways to reach us.',
     },
     intro: {
       index: '01',
-      label: 'Support',
-      title: 'How support works',
-      text: 'Support channels are being prepared and will be published together with our first product release. In the meantime, the most common questions are answered below.',
-      note: 'Support services are not yet operational.',
+      label: 'Current status',
+      title: 'Products in development, email available',
+      text: 'ELVIK is currently developing its products, so a dedicated customer support desk is not open yet. For general questions, collaboration ideas or product enquiries, please use the official email addresses listed below.',
+      note: 'General enquiries via email only',
     },
     faq: {
       index: '02',
@@ -389,35 +389,37 @@ export const en = {
         },
         {
           q: 'How can I contact ELVIK?',
-          a: 'The Contact page contains our contact interface. The official email address will be published there once it is active — no contact address is currently in operation.',
+          a: 'Use either of the official email addresses shown on this page or the Contact page. The form on this website is an interface only and does not send messages.',
         },
         {
           q: 'Is support available now?',
-          a: 'No. Support channels are not yet operational. They will be published on this page together with documentation when our first products ship.',
+          a: 'A dedicated support desk is not available while products are still in development. You can still email us about general questions, and product-specific support will be announced with each release.',
         },
         {
           q: 'Do you collaborate with other companies or developers?',
-          a: 'We are open to well-defined collaboration proposals. Use the contact form or the published channels once active to describe the project and how you would like to work together.',
+          a: 'We are open to clearly defined collaboration proposals. Email either official address with a short description of the project and how you would like to work together.',
         },
         {
           q: 'Will there be updates after release?',
-          a: 'Yes. Every released product receives maintenance updates, fixes and improvements, and its support route will be documented with it.',
+          a: 'We intend to provide maintenance updates and fixes for released products. Details will be published with each product.',
         },
       ],
     },
     channels: {
       index: '03',
       label: 'Contact routes',
-      title: 'Reach the support team',
+      title: 'Contact ELVIK',
       description:
-        'The official email addresses below are active. Response hours and documentation will be published before our first release.',
+        'The official email addresses below are the right way to reach us while products are in development. There is no support desk, published response time or product documentation yet.',
       items: [
-        { label: 'Email', value: 'Official addresses', status: 'Official' },
-        { label: 'Response hours', value: 'To be announced', status: 'Not connected yet' },
-        { label: 'Documentation', value: 'In preparation', status: 'Not connected yet' },
+        { label: 'Email', value: 'Official addresses', status: 'Available' },
+        { label: 'Support desk', value: 'Not open yet', status: 'In development' },
+        { label: 'Documentation', value: 'In preparation', status: 'In development' },
       ],
       cta: 'Open the contact page',
       supportButton: 'Support ELVIK',
+      supportNote:
+        'You can voluntarily support ELVIK’s development with a payment through PayPal. This is optional financial support, not a purchase of a product or service.',
     },
   },
 
@@ -443,12 +445,12 @@ export const en = {
         {
           label: 'Location',
           value: 'To be announced',
-          note: 'Company location will be shared when published.',
+          note: 'Location details will be shared when published.',
         },
         {
           label: 'Availability',
           value: 'To be announced',
-          note: 'Working hours will be published with support channels.',
+          note: 'No published working hours yet.',
         },
       ],
     },
@@ -457,7 +459,7 @@ export const en = {
       label: 'Contact form',
       title: 'Send us a message',
       notice:
-        'This form is an interface only — it is not connected to a backend or email service yet, so no message is transmitted. The integration point is documented in the project (src/config/contact.ts).',
+        'This form is an interface only — it is not connected to a backend or email service, so nothing is sent. Please use the official email addresses above instead.',
       noticeShort: 'Not connected — this form does not send messages yet.',
       fields: {
         name: 'Full name',
@@ -479,9 +481,9 @@ export const en = {
       required: 'Required',
       submit: 'Send message',
       sending: 'Processing…',
-      sent: 'Thank you — your message has been sent. We will reply as soon as possible.',
+      sent: 'Thank you — your message has been sent.',
       failed:
-        'The message could not be sent. Please try again later or use the official channels.',
+        'The message could not be sent. Please use the email addresses on this page instead.',
       errors: {
         name: 'Please enter your name.',
         email: 'Please enter a valid email address.',
@@ -506,7 +508,7 @@ export const en = {
 
   footer: {
     description:
-      'ELVIK is a technology company building Android applications and software, with game development in its long-term direction.',
+      'ELVIK is a technology brand developing Android applications and software, with game development in its long-term direction.',
     navTitle: 'Navigate',
     productsTitle: 'Products',
     contactTitle: 'Contact',
