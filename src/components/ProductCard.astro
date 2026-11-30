@@ -1,0 +1,84 @@
+---
+export interface ProductLine {
+  title: string;
+  category: string;
+  description: string;
+  status: string;
+  items: string[];
+}
+
+interface Props {
+  index: number;
+  item: ProductLine;
+  delay?: string;
+  comingSoonLabel?: string;
+}
+
+const { index, item, delay = '0s' } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const tone = /planned|مخطط/i.test(item.status) ? 'planned' : 'soon';
+---
+
+<article class="card product" data-reveal style={`--reveal-delay:${delay}`}>
+  <div class="product__top">
+    <span class:list={['badge', 'badge--dot', { 'badge--gold': tone === 'soon' }]}>
+      {item.status}
+    </span>
+    <span class="card__index">{number}</span>
+  </div>
+
+  <p class="product__category">{item.category}</p>
+  <h3 class="card__title">{item.title}</h3>
+  <p class="card__text">{item.description}</p>
+
+  <ul class="check-list product__list">
+    {item.items.map((feature) => <li>{feature}</li>)}
+  </ul>
+
+  <div class="card__foot product__foot">
+    <span class="product__line" aria-hidden="true"></span>
+  </div>
+</article>
+
+<style>
+  .product {
+    min-height: 100%;
+  }
+
+  .product__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 0.25rem;
+  }
+
+  .product__category {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  [dir='rtl'] .product__category {
+    letter-spacing: 0.1em;
+  }
+
+  .product__list {
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+  }
+
+  .product__foot {
+    padding-block-start: 1.15rem;
+  }
+
+  .product__line {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--hairline-gradient);
+    opacity: 0.6;
+  }
+</style>

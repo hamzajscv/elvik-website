@@ -1,0 +1,104 @@
+---
+import {
+  getDict,
+  localeName,
+  pathFor,
+  type Locale,
+  type PageRoute,
+} from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route?: PageRoute;
+  variant?: 'header' | 'mobile' | 'footer';
+}
+
+const { locale, route = '', variant = 'header' } = Astro.props;
+const t = getDict(locale);
+const target: Locale = locale === 'en' ? 'ar' : 'en';
+const href = pathFor(target, route);
+const label =
+  target === 'ar' ? 'التبديل إلى العربية' : 'Switch to English';
+---
+
+<a
+  class:list={['lang', `lang--${variant}`]}
+  href={href}
+  lang={target}
+  hreflang={target}
+  aria-label={label}
+  data-lang-switch
+>
+  <svg class="lang__icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M3 12h18"></path>
+    <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path>
+  </svg>
+  <span class="lang__label" lang={target}>{localeName(target)}</span>
+  <span class="lang__short" lang={target}>{target === 'ar' ? 'AR' : 'EN'}</span>
+  <span class="sr-only">{t.nav.language}</span>
+</a>
+
+<style>
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.03);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+    white-space: nowrap;
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+
+  .lang__icon {
+    opacity: 0.75;
+    flex: none;
+  }
+
+  .lang__short {
+    display: none;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  @media (hover: hover) {
+    .lang:hover {
+      color: var(--gold);
+      border-color: var(--line-gold);
+      background: var(--gold-veil);
+      transform: translateY(-1px);
+    }
+  }
+
+  .lang--footer {
+    background: transparent;
+  }
+
+  .lang--mobile {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Compact presentation on small screens. */
+  @media (max-width: 560px) {
+    .lang--header .lang__label {
+      display: none;
+    }
+    .lang--header .lang__short {
+      display: inline;
+    }
+    .lang--header {
+      padding: 0.5rem 0.7rem;
+    }
+  }
+</style>

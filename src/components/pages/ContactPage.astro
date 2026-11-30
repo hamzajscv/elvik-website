@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import EmailLinks from '../../components/EmailLinks.astro';
+import { getDict, pathFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const c = t.contact;
+
+const supportHref = pathFor(locale, 'support');
+---
+
+<BaseLayout
+  locale={locale}
+  route="contact"
+  title={t.meta.contact.title}
+  description={t.meta.contact.description}
+>
+  <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} description={c.hero.description} />
+
+  <!-- --------------------------------------------------- contact info -->
+  <section class="section section--tight" aria-labelledby="contact-info">
+    <div class="container">
+      <SectionHead
+        index={c.info.index}
+        label={c.info.label}
+        title={c.info.title}
+        desc={c.info.description}
+        id="contact-info"
+      />
+
+      <div class="grid grid--3">
+        {
+          c.info.items.map((item, i) => (
+            <article class="card info" data-reveal style={`--reveal-delay:${i * 0.08}s`}>
+              <span class="info__icon" aria-hidden="true">
+                {i === 0 && (
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                )}
+                {i === 1 && (
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                )}
+                {i === 2 && (
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                )}
+              </span>
+              <p class="info__label">{item.label}</p>
+              {i === 0 ? <EmailLinks /> : <p class="info__value">{item.value}</p>}
+              <p class="info__note">{item.note}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- the form -->
+  <section class="section" aria-labelledby="contact-form-title">
+    <div class="container container--wide">
+      <div class="contact">
+        <div class="contact__main" data-reveal>
+          <SectionHead
+            index={c.form.index}
+            label={c.form.label}
+            title={c.form.title}
+            id="contact-form-title"
+          />
+          <ContactForm locale={locale} />
+        </div>
+
+        <aside class="contact__aside" data-reveal style="--reveal-delay:.12s">
+          <div class="aside-card">
+            <span class="aside-card__badge">{t.common.notConnected}</span>
+            <h3 class="card__title">{c.form.altTitle}</h3>
+            <p class="card__text">{c.form.altText}</p>
+            <EmailLinks />
+            <a class="link-arrow" href={supportHref}>
+              {c.form.altLink}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="aside-card aside-card--quiet">
+            <h3 class="aside-card__title">{t.footer.privacy}</h3>
+            <p class="card__text">{t.footer.privacyNote}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .info {
+    gap: 0.7rem;
+  }
+
+  .info__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-gold);
+    border-radius: var(--radius-sm);
+    color: var(--gold);
+    background: var(--gold-veil);
+    margin-block-end: 0.35rem;
+  }
+
+  .info__label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  [dir='rtl'] .info__label {
+    letter-spacing: 0.1em;
+  }
+
+  .info__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+    color: var(--white);
+  }
+
+  .info__note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 0.85rem;
+    margin-block-start: auto;
+  }
+
+  /* ------------------------------------------------------------ layout */
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .contact__aside {
+    display: grid;
+    gap: 1rem;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .aside-card {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(212, 175, 55, 0.09), transparent 55%),
+      linear-gradient(165deg, var(--surface-2), var(--surface-1));
+  }
+
+  .aside-card--quiet {
+    background: var(--surface-1);
+    border-color: var(--line);
+  }
+
+  .aside-card__badge {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--line-gold);
+    background: var(--gold-veil);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.8rem;
+  }
+
+  .aside-card__title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+    .contact__aside {
+      position: static;
+    }
+  }
+</style>

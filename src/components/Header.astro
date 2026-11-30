@@ -1,0 +1,371 @@
+---
+import Brand from './Brand.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getDict, pathFor, routes, type Locale, type PageRoute } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route?: PageRoute;
+}
+
+const { locale, route = '' } = Astro.props;
+const t = getDict(locale);
+
+const links = routes.map((r) => ({
+  key: r,
+  href: pathFor(locale, r),
+  label: r === '' ? t.nav.home : t.nav[r],
+  active: r === route,
+}));
+
+const contactHref = pathFor(locale, 'contact');
+const homeHref = pathFor(locale, '');
+---
+
+<header class="site-header" data-header>
+  <div class="container container--wide inner">
+    <a class="logo" href={homeHref} aria-label="ELVIK">
+      <Brand size="md" />
+    </a>
+
+    <nav class="nav" aria-label={t.nav.menu}>
+      <ul class="nav__list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                class:list={['nav__link', { 'is-active': link.active }]}
+                href={link.href}
+                aria-current={link.active ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <LanguageSwitcher locale={locale} route={route} variant="header" />
+      <a class="btn btn--gold btn--sm cta" href={contactHref}>{t.nav.cta}</a>
+      <button
+        class="toggle"
+        type="button"
+        data-menu-toggle
+        data-label-open={t.nav.openMenu}
+        data-label-close={t.nav.closeMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only" data-menu-label>{t.nav.openMenu}</span>
+        <span class="toggle__bars" aria-hidden="true">
+          <span class="toggle__bar"></span>
+          <span class="toggle__bar"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="mobile-menu" data-menu inert>
+    <div class="container menu__inner">
+      <p class="menu__label">{t.nav.menu}</p>
+      <ul class="menu__list">
+        {
+          links.map((link, i) => (
+            <li style={`--i:${i}`}>
+              <a
+                class:list={['menu__link', { 'is-active': link.active }]}
+                href={link.href}
+                aria-current={link.active ? 'page' : undefined}
+                data-menu-link
+              >
+                <span class="menu__index">{String(i + 1).padStart(2, '0')}</span>
+                <span class="menu__text">{link.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="menu__foot">
+        <LanguageSwitcher locale={locale} route={route} variant="mobile" />
+        <a class="btn btn--gold" href={contactHref} data-menu-link>{t.nav.cta}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 100;
+    background: transparent;
+    border-block-end: 1px solid transparent;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      backdrop-filter var(--dur) var(--ease);
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(11, 11, 11, 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-block-end-color: var(--line);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 3vw, 2rem);
+    height: var(--header-h);
+  }
+
+  .logo {
+    display: inline-flex;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .logo:hover {
+      opacity: 0.85;
+    }
+  }
+
+  /* ------------------------------------------------------------- nav */
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.4vw, 2.1rem);
+  }
+
+  .nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--gold-gradient);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .nav__link.is-active {
+    color: var(--white);
+  }
+
+  .nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .nav__link:hover {
+      color: var(--gold);
+    }
+    .nav__link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---------------------------------------------------------- actions */
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    place-items: center;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  .toggle__bars {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+
+  .toggle__bar {
+    height: 1.5px;
+    width: 100%;
+    background: var(--white);
+    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+
+  .toggle[aria-expanded='true'] .toggle__bar:nth-child(1) {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .toggle[aria-expanded='true'] .toggle__bar:nth-child(2) {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* ------------------------------------------------------- mobile menu */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    padding-block: calc(var(--header-h) + 1.5rem) 2.5rem;
+    background:
+      radial-gradient(700px 380px at 80% 0%, rgba(212, 175, 55, 0.12), transparent 65%),
+      rgba(9, 9, 9, 0.97);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease),
+      visibility var(--dur) var(--ease);
+    overflow-y: auto;
+  }
+
+  .menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    min-height: 100%;
+  }
+
+  .menu__label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .menu__list {
+    display: grid;
+    gap: 0.25rem;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 1rem;
+  }
+
+  .menu__list li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+    transition-delay: 0ms;
+  }
+
+  .menu.is-open .menu__list li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(90ms + var(--i) * 55ms);
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-block-end: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    letter-spacing: -0.02em;
+    color: var(--text);
+    transition: color var(--dur) var(--ease), padding-inline-start var(--dur) var(--ease);
+  }
+
+  .menu__index {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-faint);
+  }
+
+  .menu__link.is-active,
+  .menu__link:hover {
+    color: var(--gold);
+  }
+
+  @media (hover: hover) {
+    .menu__link:hover {
+      padding-inline-start: 0.5rem;
+    }
+  }
+
+  .menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+  }
+
+  /* --------------------------------------------------------- responsive */
+  @media (max-width: 960px) {
+    .nav {
+      display: none;
+    }
+    .toggle {
+      display: grid;
+    }
+    .cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .actions {
+      gap: 0.5rem;
+    }
+  }
+
+  /* Without JavaScript the inline navigation stays available. */
+  :global(html:not(.js)) .menu {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    :global(html:not(.js)) .nav {
+      display: block;
+      position: absolute;
+      inset-block-start: var(--header-h);
+      inset-inline: 0;
+      padding: 1rem var(--gutter) 1.25rem;
+      background: rgba(11, 11, 11, 0.96);
+      border-block-end: 1px solid var(--line);
+    }
+    :global(html:not(.js)) .nav__list {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    :global(html:not(.js)) .toggle {
+      display: none;
+    }
+  }
+</style>

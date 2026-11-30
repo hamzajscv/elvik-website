@@ -1,0 +1,78 @@
+---
+import { mailto, officialEmails } from '../config/site';
+
+interface Props {
+  /** Compact footer presentation vs. full contact-card presentation. */
+  variant?: 'card' | 'compact';
+  class?: string;
+}
+
+const { variant = 'card', class: className = '' } = Astro.props;
+---
+
+<ul class:list={['emails', `emails--${variant}`, className]}>
+  {
+    officialEmails.map((email) => (
+      <li class="emails__item">
+        <svg class="emails__icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+        <a class="emails__link" href={mailto(email)}>{email}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .emails {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .emails__item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .emails__icon {
+    flex: none;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+
+  .emails__link {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: color var(--dur) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .emails__link:hover {
+      color: var(--gold);
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 175, 55, 0.6);
+      text-underline-offset: 4px;
+    }
+  }
+
+  .emails--compact {
+    gap: 0.35rem;
+  }
+
+  .emails--compact .emails__link {
+    font-size: 0.875rem;
+    color: var(--text-soft);
+  }
+
+  .emails--compact .emails__icon {
+    width: 13px;
+    height: 13px;
+  }
+</style>

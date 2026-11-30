@@ -1,0 +1,294 @@
+---
+import Brand from './Brand.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import EmailLinks from './EmailLinks.astro';
+import { getDict, pathFor, routes, type Locale, type PageRoute } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route?: PageRoute;
+}
+
+const { locale, route = '' } = Astro.props;
+const t = getDict(locale);
+const year = new Date().getFullYear();
+
+const navLinks = routes.map((r) => ({
+  href: pathFor(locale, r),
+  label: r === '' ? t.nav.home : t.nav[r],
+}));
+
+const productLinks = [
+  { href: pathFor(locale, 'products'), label: t.nav.products },
+  { href: pathFor(locale, 'support'), label: t.nav.support },
+  { href: pathFor(locale, 'about'), label: t.nav.about },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand-col">
+        <a href={pathFor(locale, '')} aria-label="ELVIK"><Brand size="md" /></a>
+        <p class="brand-col__text">{t.footer.description}</p>
+        <p class="brand-col__closing">{t.footer.closing}</p>
+      </div>
+
+      <nav class="cols" aria-label={t.footer.navTitle}>
+        <div class="col">
+          <h2 class="col__title">{t.footer.navTitle}</h2>
+          <ul class="col__list">
+            {navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="col">
+          <h2 class="col__title">{t.footer.productsTitle}</h2>
+          <ul class="col__list">
+            {productLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="col">
+          <h2 class="col__title">{t.footer.contactTitle}</h2>
+          <ul class="col__list">
+            <li><a href={pathFor(locale, 'contact')}>{t.nav.contact}</a></li>
+            <li>
+              <span class="placeholder">{t.footer.contactPlaceholder}</span>
+              <EmailLinks variant="compact" />
+            </li>
+          </ul>
+          <h2 class="col__title col__title--gap">{t.footer.languageTitle}</h2>
+          <LanguageSwitcher locale={locale} route={route} variant="footer" />
+        </div>
+      </nav>
+    </div>
+
+    <div class="giant" aria-hidden="true">ELVIK</div>
+
+    <div class="bottom">
+      <p class="legal">
+        © {year} ELVIK. {t.footer.rights}
+        <span class="legal__note">{t.footer.legalNote}</span>
+      </p>
+      <p class="legal legal--soft">{t.footer.builtWith}</p>
+      <button class="to-top" type="button" data-back-top>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+        {t.nav.backToTop}
+      </button>
+    </div>
+
+    <details class="privacy">
+      <summary>{t.footer.privacy}</summary>
+      <p>{t.footer.privacyNote}</p>
+    </details>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    margin-block-start: clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+    background: linear-gradient(180deg, #0d0d0d, #070707);
+    border-block-start: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block-end: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .brand-col {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .brand-col__text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 42ch;
+  }
+
+  .brand-col__closing {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  [dir='rtl'] .brand-col__closing {
+    letter-spacing: 0.08em;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .col {
+    display: grid;
+    align-content: start;
+    gap: 0.85rem;
+  }
+
+  .col__title {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  [dir='rtl'] .col__title {
+    letter-spacing: 0.1em;
+  }
+
+  .col__title--gap {
+    margin-block-start: 0.75rem;
+  }
+
+  .col__list {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .col__list a,
+  .placeholder {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .placeholder {
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+
+  @media (hover: hover) {
+    .col__list a:hover {
+      color: var(--gold);
+    }
+  }
+
+  .giant {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3.5rem, 17vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: 0.14em;
+    text-align: center;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.16;
+    user-select: none;
+    padding-block: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1.5rem);
+    border-block-start: 1px solid var(--line);
+  }
+
+  [dir='rtl'] .giant {
+    font-family: var(--font-display);
+    letter-spacing: 0.14em;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .legal {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .legal__note {
+    color: var(--text-faint);
+    font-size: 0.8rem;
+  }
+
+  .legal--soft {
+    color: var(--text-faint);
+    font-size: 0.8rem;
+  }
+
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text-soft);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .to-top:hover {
+      color: var(--gold);
+      border-color: var(--line-gold);
+      background: var(--gold-veil);
+    }
+  }
+
+  .privacy {
+    margin-block-start: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+
+  .privacy summary {
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--font-display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .privacy summary:hover {
+    color: var(--gold);
+  }
+
+  .privacy p {
+    margin-block-start: 0.75rem;
+    max-width: 70ch;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 800px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

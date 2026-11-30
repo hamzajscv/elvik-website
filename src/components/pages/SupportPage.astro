@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import EmailLinks from '../../components/EmailLinks.astro';
+import { getDict, pathFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const s = t.support;
+
+const contactHref = pathFor(locale, 'contact');
+---
+
+<BaseLayout
+  locale={locale}
+  route="support"
+  title={t.meta.support.title}
+  description={t.meta.support.description}
+>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} description={s.hero.description} />
+
+  <!-- ----------------------------------------------------------- intro -->
+  <section class="section" aria-labelledby="support-intro">
+    <div class="container">
+      <div class="support-intro">
+        <div data-reveal>
+          <SectionHead
+            index={s.intro.index}
+            label={s.intro.label}
+            title={s.intro.title}
+            id="support-intro"
+          />
+        </div>
+        <div class="support-intro__body" data-reveal style="--reveal-delay:.1s">
+          <p class="lede">{s.intro.text}</p>
+          <p class="status-line">
+            <span class="badge badge--gold badge--dot">{s.intro.note}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- FAQ -->
+  <section class="section section--bordered" aria-labelledby="support-faq">
+    <div class="container container--narrow">
+      <SectionHead
+        index={s.faq.index}
+        label={s.faq.label}
+        title={s.faq.title}
+        id="support-faq"
+        center
+      />
+      <FaqList items={[...s.faq.items]} />
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- channels -->
+  <section class="section section--bordered" aria-labelledby="support-channels">
+    <div class="container">
+      <SectionHead
+        index={s.channels.index}
+        label={s.channels.label}
+        title={s.channels.title}
+        desc={s.channels.description}
+        id="support-channels"
+      />
+
+      <div class="grid grid--3">
+        {
+          s.channels.items.map((item, i) => (
+            <article class="card channel" data-reveal style={`--reveal-delay:${i * 0.08}s`}>
+              <div class="channel__top">
+                <span class="channel__label">{item.label}</span>
+                <span class:list={['badge', { 'badge--gold': i === 0 }]}>{item.status}</span>
+              </div>
+              {i === 0 ? <div class="channel__emails"><EmailLinks /></div> : <p class="channel__value">{item.value}</p>}
+              <span class="channel__bar" aria-hidden="true" />
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="channel-cta" data-reveal>
+        <a class="btn btn--ghost" href={contactHref}>{s.channels.cta}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .support-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.75rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .support-intro__body {
+    display: grid;
+    gap: 1.5rem;
+    padding-block-start: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .status-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .channel {
+    gap: 0.75rem;
+  }
+
+  .channel__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .channel__label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  [dir='rtl'] .channel__label {
+    letter-spacing: 0.1em;
+  }
+
+  .channel__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .channel__emails {
+    margin-block-start: 0.15rem;
+  }
+
+  .channel__bar {
+    display: block;
+    height: 2px;
+    width: 48px;
+    margin-block-start: auto;
+    background: var(--gold-gradient);
+    opacity: 0.7;
+  }
+
+  .channel-cta {
+    display: flex;
+    justify-content: center;
+    margin-block-start: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  @media (max-width: 900px) {
+    .support-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

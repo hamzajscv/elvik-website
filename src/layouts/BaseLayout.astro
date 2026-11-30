@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
+import {
+  getDict,
+  hreflang,
+  localeDir,
+  pathFor,
+  type Locale,
+  type PageRoute,
+} from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route?: PageRoute;
+  title: string;
+  description: string;
+  /** Path of the social share image, relative to the site root. */
+  image?: string;
+  /** Set for pages that must not appear in search results (404). */
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  route = '',
+  title,
+  description,
+  image = '/og-image.png',
+  noindex = false,
+} = Astro.props;
+
+const t = getDict(locale);
+const dir = localeDir(locale);
+const site = Astro.site ?? new URL('https://www.elvik.com/');
+const canonical = new URL(pathFor(locale, route), site).href;
+const other: Locale = locale === 'en' ? 'ar' : 'en';
+const ogImage = new URL(image, site).href;
+const localeMeta = t.meta.ogLocale;
+const otherLocaleMeta = other === 'ar' ? 'ar_AR' : 'en_US';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ELVIK',
+  url: new URL(pathFor(locale), site).href,
+  inLanguage: locale,
+  description: t.meta.home.description,
+};
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0B0B0B" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <link rel="alternate" hreflang={hreflang('en')} href={new URL(pathFor('en', route), site).href} />
+    <link rel="alternate" hreflang={hreflang('ar')} href={new URL(pathFor('ar', route), site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(pathFor('en'), site).href} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ELVIK" />
+    <meta property="og:locale" content={localeMeta} />
+    <meta property="og:locale:alternate" content={otherLocaleMeta} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ELVIK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <ClientRouter />
+  </head>
+
+  <body data-locale={locale} data-route={route}>
+    <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
+    <Header locale={locale} route={route} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} route={route} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    background-color: #0b0b0b;
+  }
+
+  body {
+    display: block;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+/**
+ * Text-based brand treatment.
+ * NOTE: no logo image asset was provided with this project, so the wordmark is
+ * rendered as clean typography (ELVIK in the display face, wide tracking, gold
+ * rule). Replace this component with <img src="/logo.svg" alt="ELVIK"> once the
+ * official logo file is available — do not redesign it.
+ */
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'md', class: className = '' } = Astro.props;
+---
+
+<span class:list={['brand', `brand--${size}`, className]} aria-label="ELVIK">
+  <span class="brand__name" aria-hidden="true">ELVIK</span>
+  <span class="brand__rule" aria-hidden="true"></span>
+</span>
+
+<style>
+  .brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    color: var(--white);
+    text-indent: 0.34em; /* balances the trailing letter-spacing */
+  }
+
+  .brand__rule {
+    height: 2px;
+    width: 100%;
+    background: var(--gold-gradient);
+    box-shadow: 0 0 14px -2px rgba(212, 175, 55, 0.65);
+    transition: width var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+
+  .brand--sm .brand__name {
+    font-size: 0.95rem;
+  }
+  .brand--sm .brand__rule {
+    height: 1.5px;
+  }
+
+  .brand--md .brand__name {
+    font-size: 1.15rem;
+  }
+
+  .brand--lg .brand__name {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+  .brand--lg .brand__rule {
+    height: 3px;
+    box-shadow: 0 0 30px -4px rgba(212, 175, 55, 0.7);
+  }
+
+  @media (hover: hover) {
+    a:hover > .brand .brand__rule {
+      width: 72%;
+    }
+  }
+</style>

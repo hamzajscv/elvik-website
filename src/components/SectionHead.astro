@@ -1,0 +1,36 @@
+---
+interface Props {
+  index?: string;
+  label: string;
+  title: string;
+  desc?: string;
+  level?: 'h1' | 'h2' | 'h3';
+  center?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  index,
+  label,
+  title,
+  desc,
+  level = 'h2',
+  center = false,
+  id,
+  class: className = '',
+} = Astro.props;
+
+const Heading = level;
+---
+
+<div class:list={['section-head', { 'section-head--center': center }, className]}>
+  <div class="section-head__top">
+    {index && <span class="section-head__index">{index}</span>}
+    <span class="section-head__rule" aria-hidden="true"></span>
+    <span class="section-head__label">{label}</span>
+    {!index && <span class="section-head__rule" aria-hidden="true"></span>}
+  </div>
+  <Heading class="section-head__title h2" id={id} set:text={title} />
+  {desc && <p class="section-head__desc">{desc}</p>}
+</div>

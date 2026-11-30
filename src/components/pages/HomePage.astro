@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getDict, pathFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const h = t.home;
+
+const contactHref = pathFor(locale, 'contact');
+const productsHref = pathFor(locale, 'products');
+const aboutHref = pathFor(locale, 'about');
+const supportHref = pathFor(locale, 'support');
+---
+
+<BaseLayout
+  locale={locale}
+  route=""
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+>
+  <!-- ------------------------------------------------------------ hero -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__glow"></div>
+      <div class="hero__fade"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <p class="eyebrow hero__eyebrow">{h.hero.eyebrow}</p>
+      <h1 class="display hero__title">
+        <span class="hero__line">{h.hero.titleLead}</span>
+        <span class="gold-text hero__line">{h.hero.titleAccent}</span>
+      </h1>
+      <p class="lede hero__desc">{h.hero.description}</p>
+
+      <div class="btn-row hero__actions">
+        <a class="btn btn--gold" href={productsHref}>{h.hero.primaryCta}</a>
+        <a class="btn btn--ghost" href={aboutHref}>{h.hero.secondaryCta}</a>
+      </div>
+
+      <ul class="traits">
+        {
+          h.hero.traits.map((trait) => (
+            <li class="traits__item">
+              <span class="traits__diamond" aria-hidden="true" />
+              {trait}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- intro -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="intro">
+        <div class="intro__head" data-reveal>
+          <SectionHead
+            index={h.intro.index}
+            label={h.intro.label}
+            title={h.intro.title}
+            level="h2"
+            id="intro-title"
+          />
+        </div>
+        <div class="intro__body" data-reveal style="--reveal-delay:.12s">
+          <p class="lede">{h.intro.body1}</p>
+          <p class="soft">{h.intro.body2}</p>
+          <ul class="check-list">
+            {h.intro.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- products -->
+  <section class="section section--bordered" aria-labelledby="home-products">
+    <div class="container">
+      <div class="split-head" data-reveal>
+        <SectionHead
+          index={h.products.index}
+          label={h.products.label}
+          title={h.products.title}
+          id="home-products"
+        />
+        <div class="split-head__aside">
+          <p class="soft">{h.products.description}</p>
+          <a class="link-arrow" href={productsHref}>
+            {h.products.viewAll}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          h.products.cards.map((card, i) => (
+            <ProductCard
+              index={i}
+              item={{
+                title: card.title,
+                category: card.category,
+                description: card.description,
+                status: card.status,
+                items: [...card.items],
+              }}
+              delay={`${i * 0.09}s`}
+            />
+          ))
+        }
+      </div>
+
+      <div class="more" data-reveal>
+        <div class="more__mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h3 class="card__title">{h.products.more.title}</h3>
+          <p class="card__text">{h.products.more.description}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------- capabilities -->
+  <section class="section section--bordered">
+    <div class="container">
+      <SectionHead
+        index={h.capabilities.index}
+        label={h.capabilities.label}
+        title={h.capabilities.title}
+        desc={h.capabilities.description}
+        center
+      />
+
+      <div class="grid grid--3">
+        {
+          h.capabilities.items.map((item, i) => (
+            <article class="card" data-reveal style={`--reveal-delay:${(i % 3) * 0.08}s`}>
+              <span class="card__index">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card__title">{item.title}</h3>
+              <p class="card__text">{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------- CTA -->
+  <section class="section">
+    <div class="container">
+      <CtaBand
+        locale={locale}
+        index={h.cta.index}
+        label={h.cta.label}
+        title={h.cta.title}
+        text={h.cta.text}
+        primary={{ label: h.cta.primary, href: contactHref }}
+        secondary={{ label: h.cta.secondary, href: supportHref }}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ------------------------------------------------------------- hero */
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 92vh;
+    min-height: min(94svh, 960px);
+    padding-block: calc(var(--header-h) + clamp(3rem, 8vh, 6rem)) clamp(4rem, 10vh, 7rem);
+    overflow: hidden;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 88px 88px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, #000 15%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 30%, #000 15%, transparent 78%);
+  }
+
+  .hero__glow {
+    position: absolute;
+    inset-block-start: -22%;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: min(900px, 120vw);
+    height: min(700px, 90vh);
+    background: radial-gradient(
+      closest-side,
+      rgba(212, 175, 55, 0.24),
+      rgba(212, 175, 55, 0.07) 55%,
+      transparent 75%
+    );
+    animation: glow-drift 18s var(--ease) infinite;
+  }
+
+  .hero__fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.4), transparent 35%, var(--bg));
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: clamp(1.25rem, 3vh, 1.9rem);
+    justify-items: start;
+    max-width: 1100px;
+  }
+
+  .hero__eyebrow {
+    animation: page-in 0.7s var(--ease) both;
+  }
+
+  .hero__title {
+    max-width: 16ch;
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  .hero__desc {
+    max-width: 58ch;
+    animation: page-in 0.8s var(--ease) 0.12s both;
+  }
+
+  .hero__actions {
+    margin-block-start: 0.5rem;
+    animation: page-in 0.8s var(--ease) 0.22s both;
+  }
+
+  .traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    margin-block-start: clamp(1rem, 3vh, 2rem);
+    padding-block-start: clamp(1.25rem, 3vh, 1.75rem);
+    border-block-start: 1px solid var(--line);
+    width: 100%;
+    animation: page-in 0.8s var(--ease) 0.34s both;
+  }
+
+  .traits__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  [dir='rtl'] .traits__item {
+    letter-spacing: 0.06em;
+  }
+
+  .traits__diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex: none;
+    box-shadow: 0 0 10px -1px rgba(212, 175, 55, 0.9);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    inset-block-end: 1.75rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .hero__scroll-line {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    animation: scroll-line 2.6s var(--ease) infinite;
+  }
+
+  /* ------------------------------------------------------------ intro */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .intro__body {
+    display: grid;
+    gap: 1.35rem;
+    padding-inline-start: clamp(0rem, 2vw, 1.5rem);
+    border-inline-start: 1px solid var(--line);
+  }
+
+  /* ------------------------------------------------------- split head */
+  .split-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  .split-head__aside {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    padding-block-start: 0.5rem;
+  }
+
+  .split-head :global(.section-head) {
+    margin-block-end: 0;
+  }
+
+  /* ------------------------------------------------------------- more */
+  .more {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-block-start: clamp(1.5rem, 3vw, 2rem);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px dashed rgba(212, 175, 55, 0.32);
+    border-radius: var(--radius-md);
+    background: rgba(212, 175, 55, 0.035);
+  }
+
+  .more__mark {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+
+  .more__mark span {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+    opacity: 0.75;
+  }
+
+  @media (max-width: 900px) {
+    .intro,
+    .split-head {
+      grid-template-columns: 1fr;
+    }
+    .intro__body {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 1.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: auto;
+      padding-block-end: 4.5rem;
+    }
+    .hero__scroll {
+      display: none;
+    }
+    .traits {
+      gap: 0.7rem 1.1rem;
+    }
+  }
+</style>

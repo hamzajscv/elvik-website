@@ -1,0 +1,9 @@
+name = "elvik-website"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-29"
+
+# Deployment is normally done through the Cloudflare Pages dashboard using
+# the GitHub repository "elvik-website". This file enables the equivalent
+# CLI deployment:
+#   npx wrangler pages deploy dist --project-name elvik-website
+# Authentication is required (`npx wrangler login`) and is not stored here.

@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getDict, pathFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const a = t.about;
+
+const productsHref = pathFor(locale, 'products');
+const contactHref = pathFor(locale, 'contact');
+---
+
+<BaseLayout
+  locale={locale}
+  route="about"
+  title={t.meta.about.title}
+  description={t.meta.about.description}
+>
+  <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} description={a.hero.description} />
+
+  <!-- --------------------------------------------------------- overview -->
+  <section class="section" aria-labelledby="about-overview">
+    <div class="container">
+      <div class="overview">
+        <div data-reveal>
+          <SectionHead
+            index={a.overview.index}
+            label={a.overview.label}
+            title={a.overview.title}
+            id="about-overview"
+          />
+        </div>
+
+        <div class="overview__body" data-reveal style="--reveal-delay:.1s">
+          <div class="overview__text">
+            {a.overview.paragraphs.map((p) => <p class="lede">{p}</p>)}
+          </div>
+
+          <ul class="principles">
+            {
+              a.overview.principles.map((principle, i) => (
+                <li class="principles__item">
+                  <span class="principles__index">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="principles__text">{principle}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------- vision & mission -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="grid grid--2 vm">
+        <article class="vm__card" data-reveal>
+          <span class="vm__index">{a.vision.index}</span>
+          <p class="section-head__label">{a.vision.label}</p>
+          <h2 class="h2 vm__title">{a.vision.title}</h2>
+          <p class="lede">{a.vision.text}</p>
+          <span class="vm__mark" aria-hidden="true"></span>
+        </article>
+
+        <article class="vm__card vm__card--alt" data-reveal style="--reveal-delay:.12s">
+          <span class="vm__index">{a.mission.index}</span>
+          <p class="section-head__label">{a.mission.label}</p>
+          <h2 class="h2 vm__title">{a.mission.title}</h2>
+          <p class="lede">{a.mission.text}</p>
+          <span class="vm__mark" aria-hidden="true"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ values -->
+  <section class="section section--bordered">
+    <div class="container">
+      <SectionHead
+        index={a.values.index}
+        label={a.values.label}
+        title={a.values.title}
+        center
+      />
+      <div class="grid grid--3">
+        {
+          a.values.items.map((value, i) => (
+            <article class="card" data-reveal style={`--reveal-delay:${(i % 3) * 0.08}s`}>
+              <span class="card__index">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card__title">{value.title}</h3>
+              <p class="card__text">{value.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- direction -->
+  <section class="section section--bordered">
+    <div class="container">
+      <SectionHead
+        index={a.direction.index}
+        label={a.direction.label}
+        title={a.direction.title}
+        desc={a.direction.text}
+      />
+      <ol class="timeline">
+        {
+          a.direction.steps.map((step, i) => (
+            <li class="timeline__step" data-reveal style={`--reveal-delay:${i * 0.07}s`}>
+              <span class="timeline__marker" aria-hidden="true">
+                <span class="timeline__dot" />
+              </span>
+              <div class="timeline__content">
+                <span class="timeline__index">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="card__title">{step.title}</h3>
+                <p class="card__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------- CTA -->
+  <section class="section">
+    <div class="container">
+      <CtaBand
+        locale={locale}
+        index={a.cta.index}
+        label={a.cta.label}
+        title={a.cta.title}
+        text={a.cta.text}
+        primary={{ label: a.cta.primary, href: productsHref }}
+        secondary={{ label: a.cta.secondary, href: contactHref }}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.75rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .overview__body {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .overview__text {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .principles {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: linear-gradient(165deg, var(--surface-2), var(--surface-1));
+    overflow: hidden;
+  }
+
+  .principles__item {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.85rem, 2vw, 1.35rem);
+    padding: clamp(0.9rem, 2vw, 1.2rem) clamp(1rem, 2.5vw, 1.5rem);
+    border-block-end: 1px solid var(--line);
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .principles__item:last-child {
+    border-block-end: 0;
+  }
+
+  .principles__item:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+
+  .principles__index {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    flex: none;
+  }
+
+  .principles__text {
+    color: var(--text-soft);
+    font-size: 0.98rem;
+  }
+
+  /* ---------------------------------------------------- vision/mission */
+  .vm__card {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(212, 175, 55, 0.1), transparent 55%),
+      linear-gradient(165deg, var(--surface-2), var(--surface-1));
+    overflow: hidden;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  .vm__card--alt {
+    background:
+      radial-gradient(120% 100% at 0% 0%, rgba(212, 175, 55, 0.1), transparent 55%),
+      linear-gradient(200deg, var(--surface-2), var(--surface-1));
+  }
+
+  @media (hover: hover) {
+    .vm__card:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+      transform: translateY(-4px);
+    }
+  }
+
+  .vm__index {
+    position: absolute;
+    inset-block-start: clamp(1.25rem, 3vw, 2rem);
+    inset-inline-end: clamp(1.25rem, 3vw, 2rem);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 175, 55, 0.35);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .vm__title {
+    max-width: 14ch;
+    padding-inline-end: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  .vm__mark {
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin-block-start: 0.5rem;
+    background: var(--gold-gradient);
+    box-shadow: 0 0 18px -4px rgba(212, 175, 55, 0.9);
+  }
+
+  /* --------------------------------------------------------- timeline */
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 1.75rem);
+    padding-inline-start: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.6rem;
+    inset-inline-start: 6px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.12));
+  }
+
+  .timeline__step {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: linear-gradient(165deg, var(--surface-2), var(--surface-1));
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .timeline__step:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+  }
+
+  .timeline__marker {
+    position: absolute;
+    inset-inline-start: calc(-1 * clamp(1.5rem, 4vw, 2.5rem));
+    inset-block-start: clamp(1.6rem, 3vw, 2rem);
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+  }
+
+  .timeline__dot {
+    width: 9px;
+    height: 9px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 14px -1px rgba(212, 175, 55, 0.9);
+  }
+
+  .timeline__content {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .timeline__index {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 900px) {
+    .overview {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

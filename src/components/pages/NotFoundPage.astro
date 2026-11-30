@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDict, pathFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const n = t.notFound;
+
+const homeHref = pathFor(locale, '');
+const productsHref = pathFor(locale, 'products');
+---
+
+<BaseLayout
+  locale={locale}
+  route="404"
+  title={t.meta.notFound.title}
+  description={t.meta.notFound.description}
+  noindex
+>
+  <section class="not-found">
+    <div class="not-found__grid" aria-hidden="true"></div>
+    <div class="container not-found__inner">
+      <p class="not-found__code" aria-hidden="true">{n.code}</p>
+      <div class="not-found__body">
+        <span class="eyebrow">{n.code}</span>
+        <h1 class="h1 not-found__title">{n.title}</h1>
+        <p class="lede">{n.text}</p>
+        <div class="btn-row not-found__actions">
+          <a class="btn btn--gold" href={homeHref}>{n.cta}</a>
+          <a class="btn btn--ghost" href={productsHref}>{t.nav.products}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(80svh, 760px);
+    padding-block: calc(var(--header-h) + 3rem) clamp(3rem, 8vw, 5rem);
+    overflow: hidden;
+  }
+
+  .not-found__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 88px 88px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 10%, transparent 75%);
+  }
+
+  .not-found__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .not-found__code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 16vw, 13rem);
+    font-weight: 600;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.28;
+  }
+
+  .not-found__body {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    max-width: 56ch;
+  }
+
+  .not-found__title {
+    max-width: 16ch;
+  }
+
+  .not-found__actions {
+    margin-block-start: 0.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .not-found__inner {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .not-found__code {
+      font-size: clamp(4rem, 26vw, 8rem);
+    }
+  }
+</style>
